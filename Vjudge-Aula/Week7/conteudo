@@ -1,0 +1,30 @@
+Números primos
+
+* SIEVE (achar todos os primos até um número em O(n))
+- Faz um vetor v
+- Guarda os primos que encontrou até agora em outro vetor 
+- Percorre v, tenho algum número na lista de primos que divide ele? 
+- Multiplica ele por todos os primos até o maior divisor primo dele (ou o maior divisor que não é ele mesmo). 
+
+v64 sieve(n, 1)
+
+*Divisores de um número 
+- Quantas combinações de potencias dos fatores pode pegar? 
+- Produtorio dos primos (para cada primo multiplica potencia mais um)
+
+*Soma dos divisores de um número
+- Cada divisor é uma combinação possível dos fatores primos do número
+- Somar todas as combinações é fazer a distributiva entre a soma das potencias possiveis para cada fator primo.
+Ex: 12 = 2ˆ2 * 3
+    potencias de 2 possiveis: 2ˆ0, 2ˆ1, 2ˆ2
+    de 3: 3ˆ0, 3ˆ1 
+   Soma dos divisores: (1 + 2 + 4) * (1 + 3)
+
+*Produto dos divisores de um número
+- Ele elevado ao número de divisores sobre 2, se for numero impar o do meio vai ser a raiz. 
+
+*Número de coprimos até o N 
+- Numero de caras que tem mdc 1 (nenhum divisor em comum) até o cara 
+- Ex: 6*(1-1/2)*(1-1/3) - sendo 2 e 3 os primos que multiplicam 6 
+
+inverso modular (x^-2)

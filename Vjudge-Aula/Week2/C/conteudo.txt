@@ -1,0 +1,23 @@
+Tenho:
+- Um vetor com os ingredientes necessários
+- Um vetor com os ingredientes que eu tenho 
+
+A qtd necessária de cada ingrediente é ingrediente necessário vezes num de cookies 
+
+Inicializo num de cookies como o meio do vetor de 0 ao máx de cookies 
+
+Se essa qtd necessária for maior do que o ingrediente que eu tenho (na mesma posição no vetor b), 
+eu somo ao total necessário o que falta (dif entre a qtd necessária e o ingrediente que eu tenho). 
+Eu vejo se o magicP seria o suficiente para suprir o que falta
+
+Se não for, eu dou um break porque não preciso mais continuar verificando os outros ingredientes — já sei que o total necessário de pó mágico ultrapassou magicP, então não tem como fazer essa quantidade de cookies (x).
+Ou seja: não importa se os outros ingredientes ainda têm sobra ou não — já falhou.
+
+Depois disso, eu comparo:
+
+Se o total de pó mágico necessário ultrapassou magicP, então tento um número menor de cookies → dir = x - 1.
+
+Senão, significa que consegui fazer x cookies com sucesso → salvo x como possível resposta (resposta = x) e tento um número maior → esq = x + 1.
+
+Repito até o intervalo se esgotar (esq > dir), e no final, a variável resposta vai conter o maior número de cookies que posso fazer com os ingredientes disponíveis e magicP gramas de pó mágico.
+

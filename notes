@@ -1,0 +1,2 @@
+./p < in 
+clang++ -std=c++17 f.cpp -o p      

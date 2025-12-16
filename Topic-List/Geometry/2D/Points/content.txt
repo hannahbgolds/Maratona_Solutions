@@ -1,0 +1,239 @@
+##Vector Addition/Subtraction
+
+#include <bits/stdc++.h>
+using namespace std;
+
+// Function to perform vector addition
+vector<int> addVectors(const vector<int>& v1,
+                    const vector<int>& v2)
+{
+    vector<int> result;
+    if (v1.size() != v2.size()) {
+        cerr << "Vectors must be of the same size for "
+                "addition."
+            << endl;
+        return result; // Returning an empty vector
+                    // indicating an error
+    }
+
+    result.reserve(v1.size());
+    for (size_t i = 0; i < v1.size(); ++i) {
+        result.push_back(v1[i] + v2[i]);
+    }
+
+    return result;
+}
+
+// Function to perform vector subtraction
+vector<int> subtractVectors(const vector<int>& v1,
+                            const vector<int>& v2)
+{
+    vector<int> result;
+    if (v1.size() != v2.size()) {
+        cerr << "Vectors must be of the same size for "
+                "subtraction."
+            << endl;
+        return result; // Returning an empty vector
+                    // indicating an error
+    }
+
+    result.reserve(v1.size());
+    for (size_t i = 0; i < v1.size(); ++i) {
+        result.push_back(v1[i] - v2[i]);
+    }
+
+    return result;
+}
+
+// Driver code
+int main()
+{
+
+    // Example vectors
+    vector<int> vector1 = { 1, 2, 3, 4, 5 };
+    vector<int> vector2 = { 5, 4, 3, 2, 1 };
+
+    // Perform vector addition
+    vector<int> sum = addVectors(vector1, vector2);
+    cout << "Vector Addition Result: ";
+    for (int value : sum) {
+        cout << value << " ";
+    }
+    cout << endl;
+
+    // Perform vector subtraction
+    vector<int> difference
+        = subtractVectors(vector1, vector2);
+    cout << "Vector Subtraction Result: ";
+    for (int value : difference) {
+        cout << value << " ";
+    }
+    cout << endl;
+
+    return 0;
+}
+
+__________________________________
+
+##Dot Product and Cross Product
+
+#include <iostream>
+#include <vector>
+
+using namespace std;
+
+// Function to calculate the dot product of two vectors
+double dotProduct(const vector<double>& vec1,
+                const vector<double>& vec2)
+{
+    double result = 0;
+    for (int i = 0; i < 3; ++i) {
+        result += vec1[i] * vec2[i];
+    }
+    return result;
+}
+
+// Function to calculate the cross product of two vectors
+vector<double> crossProduct(const vector<double>& vec1,
+                            const vector<double>& vec2)
+{
+    vector<double> result(3, 0);
+    result[0] = vec1[1] * vec2[2] - vec1[2] * vec2[1];
+    result[1] = vec1[2] * vec2[0] - vec1[0] * vec2[2];
+    result[2] = vec1[0] * vec2[1] - vec1[1] * vec2[0];
+    return result;
+}
+
+int main()
+{
+    // Example vectors
+    vector<double> vector1 = { 1.0, 2.0, 3.0 };
+    vector<double> vector2 = { 4.0, 5.0, 6.0 };
+
+    // Calculate and display the dot product
+    double dotResult = dotProduct(vector1, vector2);
+    cout << "Dot Product: " << dotResult << endl;
+
+    // Calculate and display the cross product
+    vector<double> crossResult
+        = crossProduct(vector1, vector2);
+    cout << "Cross Product: ";
+    for (double value : crossResult) {
+        cout << value << " ";
+    }
+    cout << endl;
+
+    return 0;
+}
+
+__________________________________
+
+##Distance from a point to a line
+
+#include <bits/stdc++.h>
+using namespace std;
+
+// Method to get the magnitude of a vector
+double getMagnitude(vector<int>& v)
+{
+    return sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]);
+}
+
+// Method to calculate the cross product of two vectors v1
+// and v2
+void getCrossProduct(vector<int>& v1, vector<int>& v2,
+                    vector<int>& crossProduct)
+{
+    crossProduct[0] = v1[1] * v2[2] - v1[2] * v2[1];
+    crossProduct[1] = v1[2] * v2[0] - v1[0] * v2[2];
+    crossProduct[2] = v1[0] * v2[1] - v1[1] * v2[0];
+}
+
+int main()
+{
+    // Point from which we need to calculate the distance
+    vector<int> pointA = { 1, 4, -2 };
+
+    // Points on the line P
+    vector<int> pointB = { 3, 1, -2 };
+    vector<int> pointC = { 6, -2, 1 };
+
+    // vector BA
+    vector<int> vecBA
+        = { pointA[0] - pointB[0], pointA[1] - pointB[1],
+            pointA[2] - pointB[2] };
+    // vector BC
+    vector<int> vecBC
+        = { pointC[0] - pointB[0], pointC[1] - pointB[1],
+            pointC[2] - pointB[2] };
+
+    // vector to store the cross prduct
+    vector<int> crossProduct(3);
+    getCrossProduct(vecBA, vecBC, crossProduct);
+
+    // Variable to store the distance of point A from line P
+    double dist
+        = getMagnitude(crossProduct) / getMagnitude(vecBC);
+
+    cout << dist;
+
+    return 0;
+}
+
+__________________________________
+
+##Intersection Point of two lines
+
+#include <bits/stdc++.h>
+using namespace std;
+
+// Since the product of 2D(x, y) vectors is a vector in z
+// direction, we simply return the magnitude of the vector
+double getCrossProduct(vector<double> v1, vector<double> v2)
+{
+    return v1[0] * v2[1] - v1[1] * v2[0];
+}
+
+vector<double> getDifference(vector<double> v1,
+                            vector<double> v2)
+{
+    vector<double> diff(2);
+    diff[0] = v2[0] - v1[0];
+    diff[1] = v2[1] - v1[1];
+    return diff;
+}
+
+vector<double> getSum(vector<double> v1, vector<double> v2)
+{
+    vector<double> sum(2);
+    sum[0] = v1[0] + v2[0];
+    sum[1] = v1[1] + v2[1];
+    return sum;
+}
+
+int main()
+{
+    // Points of lines
+    vector<double> pointA = { 1, 1 };
+    vector<double> pointB = { 4, 4 };
+    vector<double> pointC = { 1, 8 };
+    vector<double> pointD = { 2, 4 };
+
+    // direction vector d1
+    vector<double> d1 = getDifference(pointA, pointB);
+    // direction vector d2
+    vector<double> d2 = getDifference(pointC, pointD);
+    double t1
+        = getCrossProduct(getDifference(pointA, pointC), d2)
+        / (getCrossProduct(d1, d2) * 1.0);
+    d1[0] *= t1;
+    d1[1] *= t1;
+    // Now, we can find the intersection point by putting
+    // the value of t1 into r1 = A + t1d1
+    vector<double> intersectionPoint = getSum(pointA, d1);
+
+    cout << intersectionPoint[0] << " "
+        << intersectionPoint[1];
+
+    return 0;
+}
